@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Two Hearts</title>
+<meta name="claude:search" content="Two Hearts is a cute two-player co-op arcade game for couples. Play on one screen, or online from two different phones or computers. Pink Phoool and blue Bhondu collect hearts, dodge grumpy storm clouds and team up on golden stars, then get a handwritten-style love letter when the game ends. Dusk-sky look with glowing particles.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="c" aria-label="Two Hearts game"></canvas>
+  <button id="pbtn" class="pbtn hide" aria-label="Pause">❚❚</button>
+  <div class="ov" id="menu"><div class="card">
+    <h1><span class="a">Two</span> <span class="b">Hearts</span></h1>
+    <p>A game for two. Stay close, collect hearts and keep each other safe.</p>
+    <div class="keys kbd">
+      <div class="k one">Phoool (pink)<b>W A S D</b></div>
+      <div class="k two">Bhondu (blue)<b>← ↑ ↓ →</b></div>
+    </div>
+    <div class="keys tch"><div class="k one">Phoool<b>drag on the left</b></div><div class="k two">Bhondu<b>drag on the right</b></div></div>
+    <ul class="rules">
+      <li>💗 Grab hearts. Stay close together and every heart is worth double.</li>
+      <li>⛈️ Grumpy clouds break your shared hearts. You have five.</li>
+      <li>⭐ A golden star needs you both on it at once. It heals you and clears the sky.</li>
+    </ul>
+    <button id="go">Play together</button>
+    <button id="online" class="alt">Long distance? Play online</button>
+    <p class="small kbd">Playing on a phone? Phoool drags on the left half, Bhondu on the right. P pauses, M mutes.</p>
+  </div></div>
+  <div class="ov hide" id="over"><div class="card letter"><div id="letter"></div><button id="again">Play again</button></div></div>
+  <div class="ov hide" id="lobby"><div class="card">
+    <h1>Play online</h1>
+    <p id="lstat">Connecting…</p>
+    <div id="conn" class="hide"><div class="keys"><button class="role r1" id="mk">Create a room</button></div>
+    <p class="small">or join your partner’s room:</p>
+    <div class="keys"><input id="code" maxlength="4" placeholder="CODE" autocapitalize="characters" autocomplete="off" aria-label="Room code"><button class="role r2" id="jn">Join</button></div></div>
+    <div class="keys" id="roles"><button class="role r1" id="r0">I’m Phoool</button><button class="role r2" id="r1">I’m Bhondu</button></div>
+    <p class="small">Each of you opens this same page on your own device, joins the same room and picks a different character. Drag anywhere to move, or use WASD or the arrow keys.</p>
+    <button class="ghost" id="lback">Back</button>
+  </div></div>
+  <div class="ov hide" id="pause"><div class="card"><h1>Paused</h1><p>Take a breath. Press P or tap resume.</p><button id="resume">Resume</button></div></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
