@@ -1,0 +1,41 @@
+:root{--bg:#f3dfe8;--ink:#2a1238;--panel:rgba(255,248,240,.94);--panel-ink:#2a1238;--p1:#ff5d8f;--p2:#4cc3ff;--gold:#ffc94d;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0719;--ink:#fff3e6;--panel:rgba(32,17,56,.93);--panel-ink:#fff3e6}}
+:root[data-theme="dark"]{--bg:#0e0719;--ink:#fff3e6;--panel:rgba(32,17,56,.93);--panel-ink:#fff3e6}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:'Fredoka',ui-rounded,system-ui,sans-serif;display:grid;place-items:center;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+#wrap{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(255,93,143,.25)}
+canvas{display:block}
+.ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(14,7,25,.55);backdrop-filter:blur(3px)}
+.ov.hide{display:none}
+.card{background:var(--panel);color:var(--panel-ink);border-radius:26px;padding:clamp(14px,3vw,30px);max-width:min(92%,560px);text-align:center;box-shadow:0 14px 50px rgba(0,0,0,.45);max-height:94%;overflow:auto}
+h1{margin:0;font-size:clamp(32px,7vw,58px);line-height:1;font-weight:700;letter-spacing:-.5px}
+h1 .a{color:var(--p1)}h1 .b{color:var(--p2)}
+p{margin:.5em 0;font-size:clamp(13px,2.2vw,17px);line-height:1.4}
+.keys{display:flex;gap:12px;justify-content:center;margin:12px 0}
+.k{flex:1;border-radius:18px;padding:10px 8px;color:#fff;font-weight:600;font-size:clamp(12px,2vw,15px)}
+.k.one{background:var(--p1)}.k.two{background:#1c9ad6}
+.k b{display:block;font-size:clamp(16px,3vw,24px);letter-spacing:2px;margin-top:2px}
+.rules{text-align:left;margin:6px auto 12px;padding:0;list-style:none;font-size:clamp(12px,2vw,15px)}
+.rules li{margin:5px 0}
+button{font:inherit;font-weight:700;font-size:clamp(16px,3vw,22px);border:0;border-radius:999px;padding:.6em 1.7em;color:#fff;background:linear-gradient(135deg,var(--p1),#ff8a5d);cursor:pointer;box-shadow:0 6px 0 #c23468,0 12px 24px rgba(255,93,143,.4);transition:transform .08s,box-shadow .08s}
+button:active{transform:translateY(4px);box-shadow:0 2px 0 #c23468}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.big{font-size:clamp(40px,9vw,72px);font-weight:700;color:var(--p1);line-height:1}
+.small{opacity:.7;font-size:clamp(11px,1.8vw,13px)}
+:root{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+body{height:100vh;height:100dvh}
+.card{touch-action:pan-y}
+.tch{display:none}.touch .tch{display:flex}.touch .kbd{display:none}
+.touch #wrap{border-radius:0;box-shadow:none}
+.pbtn{position:absolute;right:10px;top:56px;width:40px;height:40px;padding:0;font-size:12px;letter-spacing:-1px;background:rgba(255,93,143,.92);box-shadow:0 3px 0 #c23468}
+.pbtn.hide{display:none}
+.letter{background-color:#fff8ec;color:#4a2438;font-family:'Caveat','Segoe Script','Bradley Hand',cursive;text-align:left;max-width:min(94%,520px);padding:clamp(16px,4vw,34px);background-image:repeating-linear-gradient(transparent 0 31px,rgba(255,93,143,.2) 31px 32px);transform:rotate(-1deg);border-radius:10px}
+.letter p{font-size:clamp(19px,3.6vw,26px);line-height:32px;margin:0 0 8px;opacity:0;animation:lt .8s forwards}
+@keyframes lt{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.letter .sig{font-size:1.25em;color:#e0306a}
+.letter .ps{min-height:32px;outline:0;border-bottom:2px dashed #ff8fb3;user-select:text;-webkit-user-select:text}
+.letter .ps:empty:before{content:attr(data-ph);opacity:.5}
+.letter button{font-family:'Fredoka',system-ui,sans-serif;margin-top:10px}
+@media (max-height:480px){h1{font-size:28px}.rules{font-size:11px;margin:2px auto 8px}.k{padding:6px}.keys{margin:6px 0}button{padding:.4em 1.4em}.letter p{font-size:17px;line-height:26px}}
+@media (prefers-reduced-motion:reduce){.letter p{animation-duration:.01s}}
